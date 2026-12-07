@@ -25,6 +25,10 @@ serviceAccount:
   # If not set and create is true, a name is generated using the fullname template
   name: ""
 
+# Run on the node's network, for LAN discovery over mDNS (HomeKit devices, Cast).
+# Home Assistant then also listens on the node's port 8123.
+hostNetwork: false
+
 podAnnotations: {}
 podLabels: {}
 

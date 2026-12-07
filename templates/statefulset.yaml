@@ -31,6 +31,11 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       serviceAccountName: {{ include "home-assistant.serviceAccountName" . }}
+      {{- if .Values.hostNetwork }}
+      # On the node's network: mDNS discovery (HomeKit, Cast) needs the LAN.
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      {{- end }}
       securityContext:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       initContainers:
